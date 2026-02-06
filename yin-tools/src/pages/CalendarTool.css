@@ -1,0 +1,418 @@
+.calendar-tool {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.header-icon {
+  color: #d4af37;
+}
+
+.tool-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #d4af37;
+  font-family: 'Noto Serif SC', serif;
+  letter-spacing: 0.1em;
+}
+
+.tool-subtitle {
+  text-align: center;
+  color: rgba(245, 245, 220, 0.6);
+  margin-bottom: 32px;
+}
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+}
+
+/* 侧边栏 */
+.calendar-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.date-card {
+  background: rgba(20, 20, 22, 0.8);
+  border: 1px solid #2a2a2c;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.date-label {
+  display: block;
+  color: rgba(245, 245, 220, 0.7);
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.date-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(13, 13, 13, 0.5);
+  border: 1px solid #2a2a2c;
+  border-radius: 8px;
+  color: #f5f5dc;
+  font-size: 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: rgba(139, 0, 0, 0.5);
+}
+
+.today-btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #2a2a2c;
+  border-radius: 8px;
+  color: rgba(245, 245, 220, 0.7);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.today-btn:hover {
+  border-color: rgba(245, 245, 220, 0.3);
+  color: #f5f5dc;
+}
+
+.terms-card {
+  background: rgba(20, 20, 22, 0.8);
+  border: 1px solid #2a2a2c;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d4af37;
+  font-family: 'Noto Serif SC', serif;
+  margin-bottom: 16px;
+}
+
+.terms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.term-item {
+  text-align: center;
+  padding: 8px 4px;
+  background: rgba(13, 13, 13, 0.3);
+  border-radius: 4px;
+  font-size: 12px;
+  color: rgba(245, 245, 220, 0.5);
+  transition: all 0.2s;
+}
+
+.term-item:hover {
+  background: rgba(20, 20, 22, 0.8);
+}
+
+.term-item.active {
+  background: rgba(139, 0, 0, 0.3);
+  color: #d4af37;
+  border: 1px solid rgba(139, 0, 0, 0.5);
+}
+
+/* 主内容区 */
+.calendar-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lunar-card {
+  background: rgba(20, 20, 22, 0.8);
+  border: 1px solid #2a2a2c;
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.paper-texture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, #000 2px, #000 3px);
+  pointer-events: none;
+}
+
+.lunar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.solar-date {
+  font-size: 13px;
+  color: rgba(245, 245, 220, 0.5);
+  margin-bottom: 4px;
+}
+
+.lunar-date {
+  font-size: 36px;
+  font-weight: 700;
+  color: #d4af37;
+  font-family: 'Noto Serif SC', serif;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.festival-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  background: rgba(139, 0, 0, 0.3);
+  color: #d4af37;
+  border: 1px solid rgba(139, 0, 0, 0.5);
+  border-radius: 4px;
+}
+
+.lunar-year {
+  text-align: right;
+}
+
+.ganzhi {
+  font-size: 24px;
+  font-weight: 700;
+  color: #d4af37;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.zodiac {
+  font-size: 13px;
+  color: rgba(245, 245, 220, 0.6);
+}
+
+.term-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(139, 0, 0, 0.1);
+  border: 1px solid rgba(139, 0, 0, 0.2);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.term-banner svg {
+  color: #d4af37;
+  flex-shrink: 0;
+}
+
+.term-name {
+  color: #d4af37;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 600;
+}
+
+.term-desc {
+  font-size: 13px;
+  color: rgba(245, 245, 220, 0.6);
+  margin-top: 2px;
+}
+
+/* 宜忌 */
+.yiji-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.yi-box {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.ji-box {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.yi-header, .ji-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.yi-header span {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.ji-header span {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.yi-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.ji-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.2);
+  color: #f87171;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.yi-tags, .ji-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.yi-tag {
+  padding: 4px 10px;
+  background: rgba(34, 197, 94, 0.15);
+  border-radius: 4px;
+  font-size: 12px;
+  color: #4ade80;
+}
+
+.ji-tag {
+  padding: 4px 10px;
+  background: rgba(220, 38, 38, 0.15);
+  border-radius: 4px;
+  font-size: 12px;
+  color: #f87171;
+}
+
+/* 时辰 */
+.hours-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #2a2a2c;
+}
+
+.hours-section h4 {
+  color: #d4af37;
+  font-family: 'Noto Serif SC', serif;
+  margin-bottom: 12px;
+}
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.hour-item {
+  text-align: center;
+  padding: 8px;
+  background: rgba(13, 13, 13, 0.3);
+  border-radius: 4px;
+}
+
+.hour-item.current {
+  background: rgba(139, 0, 0, 0.2);
+  border: 1px solid rgba(139, 0, 0, 0.5);
+}
+
+.hour-name {
+  font-size: 13px;
+  color: rgba(245, 245, 220, 0.8);
+  font-family: 'Noto Serif SC', serif;
+}
+
+.hour-time {
+  font-size: 10px;
+  color: rgba(245, 245, 220, 0.4);
+  margin-top: 2px;
+}
+
+/* 运势卡片 */
+.fortune-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(20, 20, 22, 0.8);
+  border: 1px solid #2a2a2c;
+  border-radius: 12px;
+}
+
+.fortune-icon {
+  color: #d4af37;
+  flex-shrink: 0;
+}
+
+.fortune-card h3 {
+  color: #d4af37;
+  font-family: 'Noto Serif SC', serif;
+  margin-bottom: 8px;
+}
+
+.fortune-card p {
+  color: rgba(245, 245, 220, 0.7);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.disclaimer {
+  text-align: center;
+  color: rgba(245, 245, 220, 0.4);
+  font-size: 12px;
+  margin-top: 32px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .calendar-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .yiji-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .hours-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

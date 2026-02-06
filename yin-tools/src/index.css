@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-yin-border;
+  }
+  
+  body {
+    @apply bg-yin-bg text-yin-paper font-chinese antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+  
+  ::selection {
+    @apply bg-yin-primary/30 text-yin-gold;
+  }
+}
+
+@layer components {
+  .yin-card {
+    @apply bg-yin-card/80 backdrop-blur-sm border border-yin-border rounded-lg;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  
+  .yin-card-hover {
+    @apply yin-card transition-all duration-300 hover:border-yin-primary/50 hover:shadow-lg hover:shadow-yin-primary/10;
+  }
+  
+  .yin-btn-primary {
+    @apply relative overflow-hidden bg-yin-primary text-yin-paper px-6 py-3 rounded font-horror tracking-wider;
+    @apply transition-all duration-300 hover:bg-yin-accent hover:shadow-lg hover:shadow-yin-primary/30;
+    @apply active:scale-95;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  .yin-btn-ghost {
+    @apply relative bg-transparent border border-yin-border text-yin-paper/80 px-4 py-2 rounded;
+    @apply transition-all duration-300 hover:border-yin-gold/50 hover:text-yin-gold;
+  }
+  
+  .yin-title {
+    @apply text-2xl md:text-3xl font-horror font-bold text-yin-gold tracking-widest;
+    text-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
+  }
+  
+  .yin-text {
+    @apply text-yin-paper/80 leading-relaxed;
+  }
+  
+  .yin-input {
+    @apply bg-yin-shadow/50 border border-yin-border rounded px-4 py-2 text-yin-paper;
+    @apply focus:outline-none focus:border-yin-primary/50 focus:ring-1 focus:ring-yin-primary/30;
+    @apply placeholder:text-yin-paper/30;
+  }
+  
+  .yin-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-yin-border to-transparent;
+  }
+  
+  .yin-scroll::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  .yin-scroll::-webkit-scrollbar-track {
+    @apply bg-yin-shadow rounded;
+  }
+  
+  .yin-scroll::-webkit-scrollbar-thumb {
+    @apply bg-yin-primary/30 rounded hover:bg-yin-primary/50;
+  }
+  
+  /* 符咒样式 */
+  .charm-paper {
+    @apply relative bg-[#f5f5dc] text-yin-ink p-6;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.05'/%3E%3C/svg%3E");
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* 烟雾效果 */
+  .smoke-effect {
+    @apply absolute inset-0 pointer-events-none overflow-hidden;
+  }
+  
+  .smoke-particle {
+    @apply absolute w-20 h-20 rounded-full;
+    background: radial-gradient(circle, rgba(139, 0, 0, 0.2) 0%, transparent 70%);
+    filter: blur(8px);
+  }
+  
+  /* 闪烁效果 */
+  .flicker-text {
+    animation: flicker 3s infinite;
+  }
+  
+  /* 墨迹效果 */
+  .ink-splash {
+    @apply absolute pointer-events-none;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.8) 0%, transparent 70%);
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(196, 30, 58, 0.5), 0 0 20px rgba(139, 0, 0, 0.3);
+  }
+  
+  .border-gradient {
+    border-image: linear-gradient(135deg, #8b0000, #d4af37, #8b0000) 1;
+  }
+}
